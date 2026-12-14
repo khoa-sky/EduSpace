@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduSpace — Tài liệu dự án</title>
+  <meta name="description" content="Cổng tài liệu EduSpace: đặc tả, thiết kế database, checklist backend, kiến trúc, API và kế hoạch triển khai.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/refinement.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục tài liệu">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <div class="brand-text">
+          <strong>EduSpace</strong>
+          <span>Tài liệu dự án</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Đóng mục lục">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.6-3.6"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Tìm trong tài liệu…" aria-label="Tìm trong tài liệu" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+
+      <div class="progress" aria-label="Tiến độ đọc">
+        <div class="progress-head">
+          <span>Tiến độ đọc</span>
+          <span id="progressText">0/0</span>
+        </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Danh mục nội dung"></nav>
+
+      <div class="sidebar-foot">
+        <span id="metaVersion">v1.0</span>
+        <span id="metaUpdated"></span>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Mở mục lục">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+
+        <div class="crumb">
+          <span class="crumb-group" id="crumbGroup"></span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <strong class="crumb-title" id="crumbTitle">Đang tải…</strong>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-ghost read-btn" id="readBtn" type="button" aria-pressed="false" title="Đánh dấu mục này đã đọc">
+            <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h12v16l-6-4-6 4V4Z"/>
+            </svg>
+            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 13 4 4L19 7"/>
+            </svg>
+            <span>Đánh dấu đã đọc</span>
+          </button>
+          <button class="icon-btn" id="printBtn" type="button" aria-label="In trang" title="In trang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 8V3h10v5"/>
+              <path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
+              <rect x="7" y="14" width="10" height="7" rx="1"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeBtn" type="button" aria-label="Đổi giao diện" title="Đổi giao diện">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-scroll" id="contentScroll">
+        <article class="doc" id="doc">
+          <div class="loading">Đang tải tài liệu…</div>
+        </article>
+        <div class="doc-foot">
+          <button class="btn btn-ghost" id="prevBtn" type="button" disabled>Trang trước</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>Trang tiếp theo</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="content/manifest.js"></script>
+  <script defer src="assets/vendor/mermaid.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>

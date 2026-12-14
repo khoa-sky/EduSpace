@@ -1,0 +1,109 @@
+/* Reading surface and diagram studio. Uses the portal's existing theme tokens. */
+:root {
+  --accent: #3458cc;
+  --accent-hover: #2847ad;
+  --accent-soft: #edf1ff;
+  --bg: #f3f5fa;
+  --sidebar-w: 286px;
+}
+body { font-size: 16px; }
+.sidebar { background: var(--surface); }
+.brand { padding: 26px 22px 24px; }
+.brand-mark { width: 42px; height: 42px; border-radius: 14px; background: #3458cc; box-shadow: 0 5px 14px #3458cc24; }
+.brand-text strong { font-size: 20px; letter-spacing: -.6px; }
+.brand-text span { font-size: 12px; text-transform: none; letter-spacing: .02em; margin-top: 5px; }
+.search input { border-radius: 10px; min-height: 44px; }
+.nav-group-title { font-size: 12px; letter-spacing: .07em; }
+.nav-item { font-size: 14px; border-radius: 9px; margin-bottom: 3px; }
+.nav-item.is-active { box-shadow: inset 3px 0 var(--accent); }
+.topbar { background: var(--surface); min-height: 72px; }
+.crumb-title { font-size: 14px; }
+.content-scroll { background: var(--bg); }
+.doc { max-width: 1240px; margin: 28px auto 0; padding: 38px 44px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 4px 24px #182c5010; }
+.doc h2 { font-size: 27px; font-weight: 750; line-height: 1.45; letter-spacing: -.6px; padding-bottom: 22px; margin-bottom: 26px; }
+.doc h3 { margin-top: 38px; font-size: 20px; letter-spacing: -.25px; }
+.doc h4 { margin-top: 28px; font-size: 17px; }
+.doc h3 code { font-size: 12px; font-weight: 400; }
+.doc p, .doc li { color: var(--text-soft); }
+.doc table { font-size: 14px; }
+.doc th { padding: 13px 16px; background: var(--accent-soft); }
+.doc td { padding: 13px 16px; }
+.doc tbody tr:hover { background: var(--accent-soft); }
+.doc-foot { max-width: 1240px; padding: 22px 4px 40px; }
+.btn { font-size: 14px; border-radius: 9px; }
+.section-heading { margin-bottom: 28px; }
+.section-eyebrow { display: block; color: var(--accent); font-size: 12px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+.section-heading h1 { margin: 0 0 10px; font-size: clamp(27px, 3vw, 36px); line-height: 1.25; letter-spacing: -1px; }
+.section-heading p { max-width: 760px; margin: 0; }
+.section-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.doc .section-links a { padding: 6px 12px; border: 1px solid var(--border); border-radius: 7px; color: var(--text-soft); text-decoration: none; font-size: 14px; }
+.section-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
+.diagram { margin: 18px 0 28px; background: var(--surface); border-radius: 13px; box-shadow: var(--shadow-sm); }
+.diagram-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.diagram-label { padding: 0; border: 0; background: transparent; font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--text); text-transform: none; }
+.diagram-kind { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+.diagram-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.diagram-actions button { padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; color: var(--text-soft); font-size: 13px; cursor: pointer; }
+.diagram-actions button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.diagram-actions button:disabled { opacity: .5; cursor: wait; }
+.diagram-viewport { padding: 28px 22px; overflow: auto; max-height: 840px; background-color: var(--surface); background-image: radial-gradient(var(--border) .7px, transparent .7px); background-size: 18px 18px; }
+.diagram-viewport svg { margin: 0 auto; max-width: none !important; height: auto; }
+.diagram-note { padding: 9px 16px; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; }
+.diagram-source { margin: 0; }
+.diagram-source summary { padding: 10px 16px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.diagram-source pre { max-height: 360px; font-size: 13px; white-space: pre; }
+.diagram-error { padding: 16px; color: var(--muted); }
+.diagram-dialog { width: calc(100vw - 48px); max-width: 1600px; max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
+.diagram-dialog::backdrop { background: #0c1533b8; backdrop-filter: blur(4px); }
+.diagram-dialog .diagram-viewport { height: calc(100dvh - 180px); max-height: none; }
+.diagram-zoom { min-width: 48px; text-align: center; align-self: center; font-size: 13px; color: var(--muted); }
+[data-theme="dark"] { --accent: #91afff; --accent-hover: #b3c6ff; --accent-soft: #1d2b49; --bg: #0d1422; }
+[data-theme="dark"] .brand-mark { color: #fff; }
+@media (min-width: 921px) { .doc { width: calc(100% - 56px); } .doc-foot { width: calc(100% - 56px); } }
+@media (max-width: 920px) {
+  .doc { margin: 16px; padding: 26px; border-radius: 13px; }
+  .doc-foot { padding: 4px 18px 28px; }
+  .doc h2 { font-size: 23px; }
+  .doc table { font-size: 14px; }
+  .diagram-viewport { padding: 18px 12px; }
+}
+@media (max-width: 520px) {
+  .doc { margin: 10px; padding: 20px 16px; }
+  .doc h2 { font-size: 21px; overflow-wrap: anywhere; }
+  .doc h3 { font-size: 18px; }
+  .diagram-toolbar { align-items: flex-start; flex-wrap: wrap; padding: 12px; }
+  .diagram-actions { margin-left: auto; }
+  .diagram-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .diagram-note { padding: 9px 12px; }
+  .crumb-title { max-width: 36vw; }
+}
+.db-schema-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 30px; }
+.db-schema { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; padding: 20px; background: var(--surface); }
+.doc .db-schema h3 { font-size: 17px; margin: 0 -20px 16px; padding: 0 20px 14px; border-bottom: 1px solid var(--border); color: var(--accent); overflow-wrap: anywhere; }
+.db-schema p { font-size: 14px; overflow-wrap: anywhere; }
+.db-schema p:last-child { margin: 0; }
+.backend-tracker { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--accent-soft); }
+.backend-tracker p { margin: 5px 0 0; font-size: 14px; }
+.backend-tracker output { font-weight: 700; color: var(--accent); }
+.backend-phase { border: 1px solid var(--border); border-radius: 12px; margin: 26px 0; overflow: hidden; }
+.phase-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 18px 20px 8px; background: var(--surface-2); }
+.doc .phase-heading h3 { margin: 0; font-size: 18px; }
+.phase-heading > span { font-size: 14px; color: var(--muted); }
+.doc .phase-owner { padding: 0 20px 16px; margin: 0; background: var(--surface-2); font-size: 14px; }
+.doc ul.backend-tasks { list-style: none; padding: 0; margin: 0; }
+.doc .backend-tasks li { margin: 0; border-top: 1px solid var(--border); }
+.backend-tasks label { display: flex; align-items: flex-start; gap: 12px; padding: 13px 20px; cursor: pointer; font-size: 15px; }
+.backend-tasks label:hover { background: var(--accent-soft); }
+.backend-tasks input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 4px; accent-color: var(--accent); }
+.task-complete span { text-decoration: line-through; color: var(--muted); }
+.phase-deliverable { padding: 14px 20px; border-top: 1px solid var(--border); background: var(--ok-soft); font-size: 14px; color: var(--text-soft); }
+@media (max-width: 760px) { .db-schema-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .db-schema, .backend-tasks li { break-inside: avoid; } .backend-phase { break-inside: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+  .doc { margin: 0; padding: 0; width: 100%; border: 0; box-shadow: none; }
+  .diagram-actions, .diagram-note, .diagram-source, .section-links, .diagram-dialog { display: none !important; }
+  .diagram { break-inside: avoid; }
+  .diagram-viewport { max-height: none; overflow: visible; background: white; padding: 12px; }
+  .diagram-viewport svg { width: 100% !important; }
+}
